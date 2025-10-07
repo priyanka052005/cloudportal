@@ -1,0 +1,36 @@
+﻿@page
+@model ConfigurationModel
+@{
+    ViewData["Title"] = "Configuration";
+}
+<h2>Configuration</h2>
+<div class="card">
+    <form method="post">
+        <div style="margin-bottom:10px;">
+            <label asp-for="StorageAccountName">Azure Storage Account Name</label><br />
+            <input asp-for="StorageAccountName" required />
+        </div>
+        <div>
+            <label asp-for="ConnectionString">Access Key or Connection String</label><br />
+            <input asp-for="ConnectionString" required />
+        </div>
+        <button type="submit">Save (Temp)</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <p style="margin-top:10px;"><strong>@Model.Message</strong></p>
+    }
+    <p style="opacity:.8; margin-top:6px;">
+        * In Phase-1 this is kept in memory only. In Phase-2 it will be used to connect to Azure.
+    </p>
+</div>
+
+@*//azure-sdk (2024). Azure Tables client library for .NET - Azure for .NET Developers. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/dotnet/api/overview/azure/data.tables-readme?view=azure-dotnet [Accessed 7 Oct. 2025].//
+//azure-sdk (2025). Azure Storage Queues client library for .NET - Azure for .NET Developers. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/dotnet/api/overview/azure/storage.queues-readme?view=azure-dotnet [Accessed 7 Oct. 2025].//
+//Microsoft (2024). Introduction to Azure Storage - Cloud storage on Azure. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction [Accessed 7 Oct. 2025].//
+//seanmcc-msft (n.d.). Azure Storage Blobs client library for .NET - Azure for .NET Developers. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/dotnet/api/overview/azure/storage.blobs-readme?view=azure-dotnet [Accessed 7 Oct. 2025].//
+//tdykstra (2024). Introduction to Razor Pages in ASP.NET Core. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/razor-pages/?view=aspnetcore-9.0&tabs=visual-studio [Accessed 7 Oct. 2025].//
+//W3SCHOOLS (2019). CSS Tutorial. [online] W3schools.com. Available at: https://www.w3schools.com/css/ [Accessed 7 Oct. 2025].//
+//W3schools.com. (2024). W3Schools.com. [online] Available at: https://www.w3schools.com/asp/webpages_razor.asp [Accessed 7 Oct. 2025].//
+//www.w3schools.com. (n.d.). Get Started with C#. [online] Available at: https://www.w3schools.com/cs/cs_getstarted.php [Accessed 7 Oct. 2025].//*@
